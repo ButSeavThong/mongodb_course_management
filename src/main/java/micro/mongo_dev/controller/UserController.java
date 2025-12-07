@@ -2,9 +2,11 @@ package micro.mongo_dev.controller;
 
 import lombok.RequiredArgsConstructor;
 import micro.mongo_dev.dto.CreateUserRequest;
+import micro.mongo_dev.dto.FilterDto;
 import micro.mongo_dev.dto.UpdateUserRequest;
 import micro.mongo_dev.dto.UserResponse;
 import micro.mongo_dev.service.UserService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,7 +44,18 @@ public class UserController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<UserResponse> findAllUsers() {
-        return userService.findAllUser();
+    public Page<UserResponse> findAllUsers(@RequestParam(required = false, defaultValue = "0") int page,
+                                           @RequestParam(required = false, defaultValue = "10") int size
+
+                                           ) {
+        return userService.findAllUser(page, size);
+    }
+
+    @GetMapping("/filter")
+    public Page<UserResponse> filterUsers(@RequestBody FilterDto filterDto,
+                                          @RequestParam(required = false, defaultValue = "0") int page,
+                                          @RequestParam(required = false, defaultValue = "10") int size) {
+        return  userService.filterUsers(filterDto,page, size);
+
     }
 }

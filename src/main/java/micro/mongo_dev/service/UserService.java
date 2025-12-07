@@ -1,8 +1,10 @@
 package micro.mongo_dev.service;
 
 import micro.mongo_dev.dto.CreateUserRequest;
+import micro.mongo_dev.dto.FilterDto;
 import micro.mongo_dev.dto.UpdateUserRequest;
 import micro.mongo_dev.dto.UserResponse;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -12,5 +14,7 @@ public interface UserService {
     void deleteUserById(String id);
     UserResponse getUserById(String id);
 
-    List<UserResponse> findAllUser();
+    Page<UserResponse> findAllUser(int page, int size);
+
+    Page<UserResponse> filterUsers(FilterDto filterDto, int page, int size);
 }

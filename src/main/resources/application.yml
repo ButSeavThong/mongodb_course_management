@@ -1,0 +1,17 @@
+
+
+
+spring:
+  data:
+  db:
+      host: localhost
+      port: 27168
+      database: course_db
+      username: istad
+      password: qwerqwer
+      authentication-database: admin
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+

@@ -2,11 +2,17 @@ package micro.mongo_dev.service;
 
 import lombok.RequiredArgsConstructor;
 import micro.mongo_dev.dto.CreateUserRequest;
+import micro.mongo_dev.dto.FilterDto;
 import micro.mongo_dev.dto.UpdateUserRequest;
 import micro.mongo_dev.dto.UserResponse;
+import micro.mongo_dev.filter.FilteringFactory;
 import micro.mongo_dev.maper.UserMapper;
 import micro.mongo_dev.model.User;
 import micro.mongo_dev.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -20,6 +26,16 @@ public class UserServiceImplementation implements UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public Page<UserResponse> filterUsers(FilterDto filterDto, int page, int size) {
+        Sort sort = Sort.by(Sort.Direction.ASC, "username");
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<User> filterUsers = userRepository.findAllWithFilter(User.class,
+                FilteringFactory.parseFromParams(filterDto.filter(),User.class), pageable);
+        return filterUsers.map(userMapper::toUserResponse);
+    }
+
     @Override
     public UserResponse createUser(CreateUserRequest createUserRequest) {
         if(userRepository.existsByEmail(createUserRequest.email())) {
@@ -55,8 +71,10 @@ public class UserServiceImplementation implements UserService {
     }
 
     @Override
-    public List<UserResponse> findAllUser() {
-        List<User> users = userRepository.findAll();
-        return users.stream().map(userMapper::toUserResponse).collect(Collectors.toList());
+    public Page<UserResponse> findAllUser(int page, int size) {
+        Sort sort = Sort.by(Sort.Direction.ASC, "username");
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<User> users = userRepository.findAll(pageable);
+        return users.map(userMapper::toUserResponse);
     }
 }
