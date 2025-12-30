@@ -1,17 +1,10 @@
-
-
-
 spring:
-  data:
-  db:
-      host: localhost
-      port: 27168
-      database: course_db
-      username: istad
-      password: qwerqwer
-      authentication-database: admin
-
-  jpa:
-    hibernate:
-      ddl-auto: update
-
+  application:
+    name: mongo_db_project
+  mongodb:
+    host: localhost
+    port: 27168
+    database: course_db
+    username: istad
+    password: qwerqwer
+    authentication-database: admin # Crucial: tells Spring to login via 'admin'

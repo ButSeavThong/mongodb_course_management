@@ -1,0 +1,21 @@
+services:
+  mongodb-latest:
+    image: "mongodb/mongodb-community-server:latest"
+    container_name: "mongodb-itp"
+    ports:
+      - "27168:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=istad
+      - MONGO_INITDB_ROOT_PASSWORD=qwerqwer
+      - MONGO_INITDB_DATABASE=course_db
+    volumes:
+      - mongodb_latest_data_vol:/data/db/
+      - mongodb_latest_log_vol:/var/log/mongodb/
+    networks:
+      - itp-net
+volumes:
+  mongodb_latest_data_vol:
+  mongodb_latest_log_vol:
+networks:
+  itp-net:
+    external: true
